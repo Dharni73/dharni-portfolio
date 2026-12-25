@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dharni S — Aspiring Data Analyst skilled in Python, SQL, Power BI and Excel. Explore analytics projects and skills.">
+  <title>Dharni S | Data Analyst Portfolio</title>
+  <style>
+    :root {
+      --navy: #10233f;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --ink: #182438;
+      --muted: #617086;
+      --line: #e5eaf1;
+      --surface: #f5f8fc;
+      --white: #ffffff;
+      --shadow: 0 16px 45px rgba(16,35,63,.08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--ink); background: var(--white); line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .nav-wrap { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; color: var(--navy); letter-spacing: -.04em; font-size: 1.2rem; }
+    .brand span { color: var(--blue); }
+    .nav-links { display: flex; gap: 25px; align-items: center; color: #4b5b70; font-size: .92rem; }
+    .nav-links a:hover { color: var(--blue); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: white; border-radius: 9px; padding: 8px 11px; font-size: 1.1rem; }
+    .hero { background: radial-gradient(circle at 85% 15%, #dceafe 0, transparent 30%), linear-gradient(135deg,#f7faff 0%,#eef4ff 100%); padding: 92px 0 86px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.4fr .8fr; gap: 55px; align-items: center; }
+    .eyebrow { display: inline-flex; gap: 9px; align-items: center; color: var(--blue-dark); background: #e4edff; padding: 7px 13px; border-radius: 99px; font-weight: 700; font-size: .82rem; }
+    .dot { width: 8px; height: 8px; background: #22a06b; border-radius: 50%; }
+    h1 { color: var(--navy); font-size: clamp(2.6rem, 6vw, 4.7rem); line-height: 1.07; letter-spacing: -.055em; margin: 22px 0 18px; }
+    h1 span { color: var(--blue); }
+    .hero p { color: #53647a; font-size: 1.1rem; max-width: 650px; margin: 0 0 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; padding: 12px 19px; font-weight: 700; font-size: .94rem; transition: .2s; }
+    .btn-primary { background: var(--blue); color: white; box-shadow: 0 8px 18px rgba(37,99,235,.2); }
+    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-2px); }
+    .btn-outline { border: 1px solid #cbd6e5; color: var(--navy); background: rgba(255,255,255,.7); }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+    .hero-card { background: white; border: 1px solid #e4ebf5; border-radius: 24px; padding: 28px; box-shadow: var(--shadow); transform: rotate(1deg); }
+    .monogram { width: 78px; height: 78px; display: grid; place-items: center; border-radius: 22px; background: linear-gradient(135deg,#2563eb,#6d8ff3); color: white; font-size: 1.7rem; font-weight: 800; margin-bottom: 20px; }
+    .hero-card h3 { margin: 0 0 4px; color: var(--navy); font-size: 1.25rem; }
+    .hero-card .sub { color: var(--muted); font-size: .9rem; margin-bottom: 20px; }
+    .quick-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .fact { background: var(--surface); border-radius: 13px; padding: 13px; }
+    .fact strong { display: block; color: var(--navy); font-size: 1.1rem; }
+    .fact span { color: var(--muted); font-size: .78rem; }
+    section { padding: 78px 0; }
+    section.alt { background: var(--surface); }
+    .section-head { margin-bottom: 34px; }
+    .kicker { color: var(--blue); font-size: .78rem; text-transform: uppercase; letter-spacing: .13em; font-weight: 800; }
+    h2 { color: var(--navy); font-size: clamp(1.9rem, 4vw, 2.65rem); letter-spacing: -.04em; margin: 7px 0 10px; line-height: 1.2; }
+    .section-head p { color: var(--muted); max-width: 700px; margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: start; }
+    .about-copy p { color: #53647a; margin-top: 0; }
+    .highlight-list { display: grid; gap: 13px; }
+    .highlight { display: flex; gap: 13px; padding: 15px; border: 1px solid var(--line); border-radius: 13px; background: white; }
+    .check { flex: 0 0 27px; height: 27px; border-radius: 8px; display: grid; place-items: center; color: var(--blue); background: #e9f0ff; font-weight: 900; }
+    .highlight strong { display: block; color: var(--navy); font-size: .94rem; }
+    .highlight small { color: var(--muted); }
+    .skills-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+    .skill-card { padding: 22px; background: white; border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 5px 18px rgba(16,35,63,.035); }
+    .skill-icon { width: 42px; height: 42px; display: grid; place-items: center; background: #eaf1ff; color: var(--blue); border-radius: 12px; font-weight: 800; margin-bottom: 14px; }
+    .skill-card h3 { color: var(--navy); margin: 0 0 8px; font-size: 1.05rem; }
+    .skill-card p { color: var(--muted); font-size: .88rem; margin: 0; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+    .tag { color: #36506f; background: #f0f4fa; border: 1px solid #e5ebf3; padding: 5px 9px; border-radius: 7px; font-size: .76rem; font-weight: 650; }
+    .projects { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+    .project { background: white; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 7px 22px rgba(16,35,63,.045); display: flex; flex-direction: column; }
+    .project-top { padding: 22px 24px; background: linear-gradient(135deg,#eff5ff,#f8faff); border-bottom: 1px solid var(--line); }
+    .project-type { color: var(--blue); font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; }
+    .project h3 { color: var(--navy); margin: 7px 0 4px; font-size: 1.2rem; }
+    .project-body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+    .project-body p { color: var(--muted); font-size: .91rem; margin: 0 0 14px; }
+    .project-body h4 { color: var(--navy); margin: 10px 0 7px; font-size: .88rem; }
+    .project-body ul { color: #53647a; padding-left: 19px; margin: 0 0 12px; font-size: .87rem; }
+    .project-body li { margin: 4px 0; }
+    .project-link { display: inline-flex; color: var(--blue); font-weight: 750; font-size: .88rem; margin-top: auto; padding-top: 15px; }
+    .project-link:hover { color: var(--blue-dark); text-decoration: underline; }
+    .metrics { display: grid; grid-template-columns: repeat(3,1fr); gap: 9px; margin: 5px 0 12px; }
+    .metric { background: #f5f8fd; border-radius: 10px; padding: 10px; }
+    .metric strong { display: block; color: var(--navy); font-size: 1.05rem; }
+    .metric span { display: block; color: var(--muted); font-size: .7rem; line-height: 1.3; }
+    .timeline { border-left: 2px solid #d9e5f7; margin-left: 8px; padding-left: 27px; display: grid; gap: 25px; }
+    .timeline-item { position: relative; }
+    .timeline-item::before { content: ""; position: absolute; width: 12px; height: 12px; border: 3px solid white; border-radius: 50%; background: var(--blue); left: -36px; top: 5px; box-shadow: 0 0 0 2px #c9d9f4; }
+    .timeline-item h3 { margin: 0; color: var(--navy); font-size: 1.08rem; }
+    .timeline-meta { color: var(--blue); font-size: .83rem; font-weight: 700; margin: 3px 0 8px; }
+    .timeline-item p, .timeline-item li { color: var(--muted); font-size: .9rem; }
+    .timeline-item ul { padding-left: 18px; margin: 6px 0 0; }
+    .cert-card { background: white; border: 1px solid var(--line); border-radius: 16px; padding: 23px; display: flex; align-items: center; gap: 18px; max-width: 650px; }
+    .cert-icon { width: 54px; height: 54px; border-radius: 15px; display: grid; place-items: center; background: #eaf1ff; color: var(--blue); font-size: 1.4rem; }
+    .cert-card h3 { color: var(--navy); margin: 0; font-size: 1.02rem; }
+    .cert-card p { color: var(--muted); margin: 3px 0 0; font-size: .88rem; }
+    .contact-box { background: var(--navy); color: white; border-radius: 22px; padding: 42px; display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+    .contact-box h2 { color: white; margin-top: 0; }
+    .contact-box p { color: #c4d0e0; margin: 0; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .contact-links a { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); color: white; padding: 10px 14px; border-radius: 9px; font-size: .86rem; font-weight: 700; }
+    .contact-links a:hover { background: rgba(255,255,255,.2); }
+    footer { padding: 25px 0; color: #7a8798; font-size: .82rem; text-align: center; }
+    @media (max-width: 850px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero-card { max-width: 460px; transform: none; }
+      .skills-grid { grid-template-columns: repeat(2,1fr); }
+      .contact-box { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 30px, 1120px); }
+      nav { min-height: 64px; }
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; background: white; border-bottom: 1px solid var(--line); padding: 18px 22px; flex-direction: column; align-items: flex-start; gap: 14px; }
+      .nav-links.open { display: flex; }
+      .hero { padding: 65px 0; }
+      section { padding: 60px 0; }
+      .projects, .skills-grid { grid-template-columns: 1fr; }
+      .contact-box { padding: 28px 23px; }
+      .metrics { grid-template-columns: repeat(3,1fr); }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="container">
+      <a class="brand" href="#home">DHARNI<span>.S</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a>
+        <a href="#experience">Experience</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+
+  <header class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Aspiring Data Analyst</div>
+        <h1>Hi, I'm Dharni.<br><span>I turn data into insights.</span></h1>
+        <p>Data analytics learner with hands-on project experience using Python, SQL, Power BI and Excel. I enjoy exploring datasets, validating information, identifying trends and presenting findings that support better decisions.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">Explore My Projects</a>
+          <a class="btn btn-outline" href="mailto:dddarni2@gmail.com">Contact Me</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <div class="monogram">DS</div>
+        <h3>Dharni S</h3>
+        <div class="sub">Aspiring Data Analyst · Chennai, India</div>
+        <div class="quick-facts">
+          <div class="fact"><strong>Python</strong><span>Pandas · NumPy · Matplotlib</span></div>
+          <div class="fact"><strong>SQL</strong><span> SQL · Analytics</span></div>
+          <div class="fact"><strong>Power BI</strong><span>DAX · Power Query</span></div>
+          <div class="fact"><strong>Excel</strong><span>Advanced Excel</span></div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="container">
+        <div class="section-head"><div class="kicker">About me</div><h2>Curious about data. Focused on detail.</h2></div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>I am an aspiring Data Analyst with hands-on knowledge of Python, SQL, Power BI and Advanced Excel. I have completed a Data Analytics course and worked on projects involving data cleaning, data exploration, analysis and visualization.</p>
+            <p> Through my projects, I have gained practical experience using Python libraries such as Pandas, NumPy and Matplotlib, along with Oracle SQL for querying and analysing data. I have also developed interactive Power BI dashboards to track KPIs, identify trends and present meaningful business insights.</p>
+            <p>I enjoy working with data, exploring patterns and transforming raw information into clear, actionable insights. I am currently looking for Data Analyst opportunities where I can apply my skills and continue growing in the field of data analytics.</p>
+          </div>
+          <div class="highlight-list">
+            <div class="highlight"><div class="check">✓</div><div><strong>Analytical approach</strong><small>Explore patterns, compare groups and interpret trends.</small></div></div>
+            <div class="highlight"><div class="check">✓</div><div><strong>Data quality mindset</strong><small>Careful validation, consistency checks and accurate reporting.</small></div></div>
+            <div class="highlight"><div class="check">✓</div><div><strong>Clear communication</strong><small>Turn analysis into understandable observations and visuals.</small></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="skills">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Technical toolkit</div><h2>Skills & tools</h2><p>Tools and concepts I have used in coursework and hands-on analytics projects.</p></div>
+        <div class="skills-grid">
+          <article class="skill-card"><div class="skill-icon">Py</div><h3>Python</h3><p>Data exploration, manipulation and visualization.</p><div class="tags"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span></div></article>
+          <article class="skill-card"><div class="skill-icon">SQL</div><h3>SQL</h3><p>Querying relational data and analysing business metrics.</p><div class="tags"><span class="tag">Oracle SQL</span><span class="tag">Joins</span><span class="tag">CTEs</span><span class="tag">Subqueries</span><span class="tag">Window Functions</span></div></article>
+          <article class="skill-card"><div class="skill-icon">BI</div><h3>Power BI</h3><p>Interactive reports, calculations and data transformation.</p><div class="tags"><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">Dashboards</span></div></article>
+          <article class="skill-card"><div class="skill-icon">Ex</div><h3>Microsoft Excel</h3><p>Spreadsheet analysis, lookups and reporting.</p><div class="tags"><span class="tag">Advanced Excel</span><span class="tag">PivotTables</span><span class="tag">VLOOKUP</span><span class="tag">XLOOKUP</span></div></article>
+        </div>
+        <div class="tags" style="margin-top:20px">
+          <span class="tag">Data Cleaning</span><span class="tag">Data Validation</span><span class="tag">Data Analysis</span><span class="tag">Data Modeling</span><span class="tag">KPI Reporting</span><span class="tag">Data Visualization</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Selected work</div><h2>Projects</h2><p>Hands-on projects demonstrating data exploration, SQL querying, business analysis and dashboard development.</p></div>
+        <div class="projects">
+          <article class="project">
+            <div class="project-top"><div class="project-type">Python · Data Analysis</div><h3>Telco Customer Churn Analysis</h3></div>
+            <div class="project-body">
+              <p>Analysed 7,000+ telecom customer records using Python to explore churn patterns and identify customer groups with higher churn rates.</p>
+              <div class="metrics">
+                <div class="metric"><strong>26.5%</strong><span>Overall churn</span></div>
+                <div class="metric"><strong>42.7%</strong><span>Month-to-month</span></div>
+                <div class="metric"><strong>47.4%</strong><span>First 12 months</span></div>
+              </div>
+              <h4>Key analysis</h4>
+              <ul>
+                <li>Explored churn across contract types and customer tenure.</li>
+                <li>Compared group percentages to identify higher-risk segments.</li>
+                <li>Used charts and descriptive analysis to communicate patterns.</li>
+              </ul>
+              <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span></div>
+              <a class="project-link" href="https://github.com/Dharni73/telco-churn-analysis" target="_blank" rel="noopener">View project on GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-top"><div class="project-type">Oracle SQL · Business Analysis</div><h3>Zomato Food Delivery SQL Analysis</h3></div>
+            <div class="project-body">
+              <p>Used synthetic practice data to analyse 5,000 orders across 500 customers, 10 restaurants and 30 menu items.</p>
+              <h4>Key analysis & findings</h4>
+              <ul>
+                <li>Analysed revenue by item, category and payment method, plus customer order patterns.</li>
+                <li>Explored best-selling items, payment status and monthly order trends.</li>
+                <li>UPI contributed 35% of paid revenue; Non-Veg contributed 42% of revenue.</li>
+                <li>Identified Filter Coffee as a high-volume, low-revenue item.</li>
+              </ul>
+              <p><strong>SQL concepts:</strong> Multi-table JOINs, GROUP BY, CTEs, RANK and LAG. Learned to validate totals and avoid revenue inflation after joins.</p>
+              <div class="tags"><span class="tag">Oracle SQL</span><span class="tag">CTEs</span><span class="tag">Window Functions</span><span class="tag">JOINs</span></div>
+              <a class="project-link" href="https://github.com/Dharni73/Food-Delivery-SQL-Analysis-.git"  target="_blank" rel="noopener"> View project on GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-top"><div class="project-type">Oracle SQL · Power BI</div><h3>Supermarket Sales Analysis</h3></div>
+            <div class="project-body">
+              <p>Explored supermarket sales data using Oracle SQL and built an interactive Power BI dashboard to understand sales performance.</p>
+              <h4>Key tasks</h4>
+              <ul>
+                <li>Queried, checked data quality and validated records using SQL.</li>
+                <li>Analysed sales by product line, city, branch, payment method and customer type.</li>
+                <li>Created KPI cards for Total Sales, Gross Income, Quantity Sold and Average Customer Rating.</li>
+                <li>Built monthly trend and category visuals with interactive slicers.</li>
+              </ul>
+              <div class="tags"><span class="tag">Oracle SQL</span><span class="tag">Power BI</span><span class="tag">KPI Reporting</span><span class="tag">Data Validation</span></div>
+              <a class="project-link"  target="_blank" rel="noopener" href="https://github.com/Dharni73/Supermarket_sales_analysis.git">View project on GitHub ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="experience">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Professional background</div><h2>Experience</h2><p>My previous experience developed transferable strengths in accuracy, documentation and quality control.</p></div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>Technical Editor · Kriyadocs</h3>
+            <div class="timeline-meta">Chennai, Tamil Nadu · November 2024 – October 2026</div>
+            <ul>
+              <li>Reviewed and edited technical and academic content for accuracy, consistency and adherence to publication and client guidelines.</li>
+              <li>Managed content versions and editorial reviews using structured documentation across multiple deliverables.</li>
+              <li>Identified recurring content errors and inconsistencies through systematic quality checks.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Learning & qualifications</div><h2>Education & certification</h2></div>
+        <div class="timeline" style="margin-bottom:30px">
+          <div class="timeline-item">
+            <h3>Bachelor of Engineering – Electronics and Communication Engineering</h3>
+            <div class="timeline-meta">Mount Zion College of Engineering and Technology · 2019 – 2023</div>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">✦</div>
+          <div><h3>Data Analytics Course</h3><p>Besant Technologies, Chennai · September 2026</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div><div class="kicker" style="color:#9dbbff">Get in touch</div><h2>Let's connect.</h2><p>I'm open to Data Analyst opportunities and learning-focused collaborations.</p></div>
+          <div class="contact-links">
+            <a href="mailto:dddarni2@gmail.com">Email</a>
+            <a href="https://www.linkedin.com/in/dharni-s-8bb905245/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="https://github.com/Dharni73" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container">© <span id="year"></span> Dharni S · Data Analyst Portfolio</div></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+  </script>
+</body>
+</html>
